@@ -1,0 +1,105 @@
+<view class="page">
+  <view class="header">
+    <view class="title">干支气质图鉴</view>
+    <view class="slogan">探索你的国学性格密码</view>
+  </view>
+
+  <scroll-view class="content" scroll-y>
+    <view class="today-card" wx:if="{{todayInfo}}">
+      <view class="today-header">
+        <text class="today-label">今日·节气生活</text>
+        <text class="today-jieqi">{{todayInfo.jieqi}}</text>
+      </view>
+      <view class="today-date">{{todayInfo.solarDate}} · {{todayInfo.lunarStr}}</view>
+      <view class="today-desc">{{todayInfo.desc}}，临近{{todayInfo.nextJieqi}}。</view>
+      <view class="today-tip">{{todayInfo.tips[0]}}</view>
+      <view class="today-disclaimer">{{todayInfo.disclaimer}}</view>
+    </view>
+
+    <view class="card">
+      <view class="form-item">
+        <view class="label">姓名（选填）</view>
+        <input 
+          class="input-field" 
+          type="text" 
+          placeholder="请输入您的姓名" 
+          placeholder-class="placeholder"
+          value="{{name}}"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="label">性别</view>
+        <view class="gender-group">
+          <view 
+            class="gender-btn {{gender === 'male' ? 'active' : ''}}" 
+            bindtap="onGenderSelect" 
+            data-gender="male"
+          >
+            <text class="icon">♂</text>
+            <text>男</text>
+          </view>
+          <view 
+            class="gender-btn {{gender === 'female' ? 'active' : ''}}" 
+            bindtap="onGenderSelect" 
+            data-gender="female"
+          >
+            <text class="icon">♀</text>
+            <text>女</text>
+          </view>
+          <view 
+            class="gender-btn {{gender === 'secret' ? 'active' : ''}}" 
+            bindtap="onGenderSelect" 
+            data-gender="secret"
+          >
+            <text class="icon">⚥</text>
+            <text>保密</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="label">出生日期（公历）</view>
+        <picker 
+          mode="date" 
+          value="{{birthday}}" 
+          start="1900-01-01" 
+          end="2100-12-31"
+          bindchange="onBirthdayChange"
+        >
+          <view class="picker-field">
+            <text class="{{birthday ? 'value' : 'placeholder'}}">{{birthday || '请选择出生日期'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <view class="label">MBTI 类型</view>
+        <picker 
+          mode="selector" 
+          range="{{mbtiList}}" 
+          range-key="label"
+          bindchange="onMBTIChange"
+        >
+          <view class="picker-field">
+            <text class="{{mbti ? 'value' : 'placeholder'}}">{{mbti || '请选择您的MBTI类型'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+        <view class="mbti-hint">不了解？<text class="link" bindtap="showMBTIHint">什么是MBTI</text></view>
+      </view>
+
+      <button class="btn-generate" style="{{canGenerate ? 'background:linear-gradient(135deg,#D4AF37 0%,#B8962E 100%);color:#1A1035;box-shadow:0 8rpx 24rpx rgba(212,175,55,0.3)' : 'background:rgba(255,255,255,0.2);color:rgba(255,255,255,0.4)'}}" bindtap="generateReport">
+        生成我的气质图鉴
+      </button>
+    </view>
+
+    <view class="bottom-links">
+      <text class="link-item" bindtap="showPrivacy">隐私说明</text>
+      <text class="divider-line">|</text>
+      <text class="link-item" bindtap="goToHistory">历史记录</text>
+    </view>
+  </scroll-view>
+</view>

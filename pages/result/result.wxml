@@ -1,0 +1,190 @@
+<view class="page">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">‹ 返回</view>
+    <view class="title">气质报告</view>
+    <view class="share-btn" bindtap="shareReport">分享</view>
+  </view>
+
+  <scroll-view class="content" scroll-y>
+    <view class="report-container">
+      <view class="user-info-header">
+        <view class="user-name">{{report.userInfo.name}}</view>
+        <view class="user-mbti">{{report.userInfo.mbti}}</view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">干支文化名片</view>
+        <view class="ganzhi-info">
+          <view class="info-row">
+            <view class="info-item">
+              <view class="label">公历日期</view>
+              <view class="value">{{report.userInfo.birthday}}</view>
+            </view>
+            <view class="info-item">
+              <view class="label">农历日期</view>
+              <view class="value">{{report.ganzhiInfo.lunarDate}}</view>
+            </view>
+          </view>
+          <view class="divider"></view>
+          <view class="ganzhi-row">
+            <view class="ganzhi-item">
+              <view class="label">年柱</view>
+              <view class="value ganzhi">{{report.ganzhiInfo.yearZhu}}</view>
+            </view>
+            <view class="ganzhi-item">
+              <view class="label">月柱</view>
+              <view class="value ganzhi">{{report.ganzhiInfo.monthZhu}}</view>
+            </view>
+            <view class="ganzhi-item">
+              <view class="label">日柱</view>
+              <view class="value ganzhi accent">{{report.ganzhiInfo.dayZhu}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="wuxing-section">
+          <view class="section-title">五行能量倾向</view>
+          <view class="wuxing-list">
+            <view class="wuxing-row">
+              <text class="wx-icon">🌳</text>
+              <text class="wx-name">木</text>
+              <view class="wx-bar-wrap"><view class="wx-bar-fill" style="transform:scaleX({{report.wuxingPercent.mu / 100}})"></view></view>
+              <text class="wx-pct">{{report.wuxingPercent.mu}}%</text>
+            </view>
+            <view class="wuxing-row">
+              <text class="wx-icon">🔥</text>
+              <text class="wx-name">火</text>
+              <view class="wx-bar-wrap"><view class="wx-bar-fill" style="transform:scaleX({{report.wuxingPercent.huo / 100}})"></view></view>
+              <text class="wx-pct">{{report.wuxingPercent.huo}}%</text>
+            </view>
+            <view class="wuxing-row">
+              <text class="wx-icon">🏔️</text>
+              <text class="wx-name">土</text>
+              <view class="wx-bar-wrap"><view class="wx-bar-fill" style="transform:scaleX({{report.wuxingPercent.tu / 100}})"></view></view>
+              <text class="wx-pct">{{report.wuxingPercent.tu}}%</text>
+            </view>
+            <view class="wuxing-row">
+              <text class="wx-icon">🪙</text>
+              <text class="wx-name">金</text>
+              <view class="wx-bar-wrap"><view class="wx-bar-fill" style="transform:scaleX({{report.wuxingPercent.jin / 100}})"></view></view>
+              <text class="wx-pct">{{report.wuxingPercent.jin}}%</text>
+            </view>
+            <view class="wuxing-row">
+              <text class="wx-icon">💧</text>
+              <text class="wx-name">水</text>
+              <view class="wx-bar-wrap"><view class="wx-bar-fill" style="transform:scaleX({{report.wuxingPercent.shui / 100}})"></view></view>
+              <text class="wx-pct">{{report.wuxingPercent.shui}}%</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">核心气质解读</view>
+        <view class="day-master-badge">{{report.ganzhiInfo.dayMasterName}}</view>
+        <view class="tags-container">
+          <view class="tag" wx:for="{{report.temperamentInfo.tags}}" wx:key="index">{{item}}</view>
+        </view>
+        <view class="personality-text">{{report.temperamentInfo.personality}}</view>
+        
+        <view class="section-title">社交相处建议</view>
+        <view class="advice-text">{{report.temperamentInfo.socialAdvice}}</view>
+        
+        <view class="section-title">个人优势</view>
+        <view class="advantages-text">{{report.temperamentInfo.advantages}}</view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">五运六气·养生参考</view>
+        <view class="yangsheng-year">{{report.yangSheng.yearZhu}}年 · {{report.yangSheng.wuYun}}</view>
+        <view class="yangsheng-desc">传统养生文化认为，当前年份气候{{report.yangSheng.desc}}。</view>
+        <view class="section-title">养生提示</view>
+        <view class="yangsheng-tips">
+          <view class="yangsheng-tip-item" wx:for="{{report.yangSheng.tips}}" wx:key="index">
+            <text class="tip-dot">•</text>
+            <text class="tip-text">{{item}}</text>
+          </view>
+        </view>
+        <view class="yangsheng-disclaimer">以上内容为传统中医文化知识分享，仅供日常养生参考，不构成任何医疗诊断或治疗建议。如有身体不适，请及时就医。</view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">MBTI × 国学联动分析</view>
+        <view class="mbti-info">
+          <view class="mbti-type">{{report.userInfo.mbti}}</view>
+          <view class="mbti-name">{{report.mbtiInfo.name}}</view>
+        </view>
+        <view class="mbti-traits">
+          <view class="tag" wx:for="{{report.mbtiInfo.traits}}" wx:key="index">{{item}}</view>
+        </view>
+        
+        <view class="match-score">
+          <view class="score-label">契合度</view>
+          <view class="score-value">{{report.combinationInfo.matchScore}}%</view>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{report.combinationInfo.matchScore}}%"></view>
+          </view>
+        </view>
+        
+        <view class="section-title">适配场景</view>
+        <view class="scenes-container">
+          <view class="scene-item" wx:for="{{report.temperamentInfo.suitableScenes}}" wx:key="index">{{item}}</view>
+        </view>
+        
+        <view class="section-title">成长建议</view>
+        <view class="growth-list">
+          <view class="growth-item" wx:for="{{report.combinationInfo.growthAdvice}}" wx:key="index">
+            <text class="number">{{index + 1}}</text>
+            <text class="text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card" wx:if="{{report.yunQiReport}}">
+        <view class="card-title">五运六气体质解读</view>
+        <view class="yunqi-header">
+          <view class="yunqi-badge wuyun">{{report.yunQiReport.baseInfo.wuYun}}</view>
+          <view class="yunqi-badge liuqi">{{report.yunQiReport.baseInfo.liuQi}}</view>
+        </view>
+        <view class="yunqi-interpret" wx:if="{{report.yunQiReport.combination}}">
+          <view class="section-title">气运解读</view>
+          <view class="interpret-text">{{report.yunQiReport.combination.yunQiInterpret}}</view>
+          <view class="section-title">养生建议</view>
+          <view class="advice-list">
+            <view class="advice-item" wx:for="{{report.yunQiReport.combination.healthAdvice}}" wx:key="index">
+              <text class="advice-icon">•</text>
+              <text class="advice-text">{{item}}</text>
+            </view>
+          </view>
+          <view class="section-title">干支气质联动</view>
+          <view class="ganzhi-link">{{report.yunQiReport.combination.ganZhiLink}}</view>
+        </view>
+        <view class="yunqi-disclaimer">{{report.yunQiReport.disclaimer.mini}}</view>
+      </view>
+
+      <view class="card share-unlock-card" wx:if="{{!shareUnlocked}}">
+        <view class="share-unlock-content">
+          <view class="share-icon">🎁</view>
+          <view class="share-title">分享解锁专属内容</view>
+          <view class="share-desc">分享到好友或朋友圈，即可解锁深度性格分析</view>
+          <button class="btn-share-unlock" bindtap="shareReport">立即分享解锁</button>
+        </view>
+      </view>
+
+      <view class="card full-content" wx:if="{{shareUnlocked}}">
+        <view class="card-title">🌟 专属深度解读</view>
+        <view class="exclusive-content">{{report.combinationInfo.advice}}</view>
+        <view class="section-title">深度性格特点</view>
+        <view class="mbti-personality">{{report.mbtiInfo.personality}}</view>
+        <view class="section-title">性格特点</view>
+        <view class="bonus-content">您的日主{{report.ganzhiInfo.dayMasterName}}具有独特的性格特质，在人际交往中散发着独特的魅力。建议发挥优势，在适合的领域展现自我价值。</view>
+      </view>
+
+      <view class="share-section">
+        <button class="btn-save" bindtap="saveToHistory">保存到历史记录</button>
+      </view>
+
+      <view class="footer-text">干支气质图鉴 · 国学文化科普</view>
+    </view>
+  </scroll-view>
+</view>
